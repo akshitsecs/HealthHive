@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment History | HealthHive Admin</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="history.css">
+</head>
+<body>
+
+    <!-- Admin Navigation Bar -->
+    <header class="site-header">
+        <div class="navbar">
+            <div class="brand-group">
+                <a href="admin.html" class="logo">
+                    <span class="logo-badge" aria-hidden="true">+</span>
+                    HealthHive
+                </a>
+                <span class="admin-pill">Admin</span>
+            </div>
+
+            <nav class="nav-links" aria-label="Admin navigation">
+                <a href="admin.html">Dashboard</a>
+                <a href="history.html" class="active">History</a>
+                <a href="index.html">Patient Site</a>
+                <button type="button" id="logoutBtn" class="nav-logout">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="history-container">
+        <div class="history-heading">
+            <div>
+                <h1>Appointment History</h1>
+                <p>Archived record of all completed and cancelled appointments.</p>
+            </div>
+
+            <div class="history-actions">
+                <button type="button" id="exportHistoryBtn" class="btn btn-outline btn-sm">
+                    Export History CSV
+                </button>
+                <a href="admin.html" class="btn btn-primary btn-sm">← Back to Dashboard</a>
+            </div>
+        </div>
+
+        <!-- Summary Strip -->
+        <div class="history-stats">
+            <div class="history-stat-card">
+                <span>Total Archived</span>
+                <strong id="totalArchived">0</strong>
+            </div>
+            <div class="history-stat-card stat-completed">
+                <span>Completed</span>
+                <strong id="completedArchived">0</strong>
+            </div>
+            <div class="history-stat-card stat-cancelled">
+                <span>Cancelled</span>
+                <strong id="cancelledArchived">0</strong>
+            </div>
+        </div>
+
+        <!-- History Table Panel -->
+        <section class="history-panel">
+            <div class="filters-bar">
+                <label for="historySearch" class="sr-only">Search appointment history</label>
+                <input
+                    type="search"
+                    id="historySearch"
+                    class="filter-input"
+                    placeholder="Search by token, patient name, phone, or doctor...">
+
+                <label for="historyDeptFilter" class="sr-only">Filter by department</label>
+                <select id="historyDeptFilter" class="control-select">
+                    <option value="all">All Departments</option>
+                </select>
+
+                <label for="historyStatusFilter" class="sr-only">Filter by status</label>
+                <select id="historyStatusFilter" class="control-select">
+                    <option value="all">Completed &amp; Cancelled</option>
+                    <option value="Completed">Completed Only</option>
+                    <option value="Cancelled">Cancelled Only</option>
+                </select>
+            </div>
+
+            <div id="appointmentHistory" class="table-container"></div>
+        </section>
+    </main>
+
+    <script src="store.js"></script>
+    <script src="history.js"></script>
+</body>
+</html>

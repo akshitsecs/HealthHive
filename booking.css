@@ -1,0 +1,254 @@
+/* ==========================================
+   BOOKING PAGE STYLES (booking.css)
+   ========================================== */
+
+.booking-section {
+    max-width: 740px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 48px 20px 64px;
+}
+
+.booking-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.booking-heading h1 {
+    font-size: 34px;
+    color: var(--dark);
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.booking-heading p {
+    color: var(--text-muted);
+    font-size: 15.5px;
+}
+
+/* BOOKING FORM */
+
+.booking-form {
+    background-color: var(--surface);
+    padding: 36px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+}
+
+.booking-form h2 {
+    color: var(--dark);
+    font-size: 21px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 12px 15px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 7px;
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 14px;
+    border: 1px solid #c7d9d7;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    background-color: #ffffff;
+    width: 100%;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+}
+
+.form-group select:disabled {
+    background-color: #f4f7f7;
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.field-hint {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+.book-btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+/* CONFIRMATION CARD */
+
+.confirmation-card {
+    background-color: var(--surface);
+    padding: 36px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--primary-border);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 28px;
+}
+
+.confirmation-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.confirm-check {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: var(--completed-bg);
+    color: var(--completed-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.confirmation-header h2 {
+    color: var(--dark);
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.confirmation-header p {
+    color: var(--text-muted);
+    font-size: 14.5px;
+}
+
+.token-highlight {
+    background-color: var(--primary-soft);
+    border: 1px dashed var(--primary);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.token-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.token-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.token-row strong {
+    font-size: 34px;
+    color: var(--dark);
+    letter-spacing: 1.5px;
+}
+
+.confirmation-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+    margin-bottom: 26px;
+    padding: 18px;
+    background-color: var(--bg);
+    border-radius: var(--radius-md);
+}
+
+.confirmation-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.confirmation-details dt {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+}
+
+.confirmation-details dd {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.confirmation-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 640px) {
+    .booking-section {
+        padding: 32px 16px 48px;
+    }
+
+    .booking-heading h1 {
+        font-size: 27px;
+    }
+
+    .booking-form,
+    .confirmation-card {
+        padding: 24px 18px;
+    }
+
+    .form-row,
+    .confirmation-details {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .confirmation-details {
+        gap: 12px;
+    }
+
+    .confirmation-actions .btn {
+        width: 100%;
+    }
+}

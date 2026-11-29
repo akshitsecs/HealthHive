@@ -1,0 +1,407 @@
+/* ==========================================
+   ADMIN DASHBOARD STYLES (admin.css)
+   ========================================== */
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard {
+    max-width: 1240px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.dashboard-heading h1 {
+    font-size: 30px;
+    color: var(--dark);
+    margin-bottom: 6px;
+    letter-spacing: -0.4px;
+}
+
+.dashboard-heading p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.control-select {
+    padding: 8px 12px;
+    border: 1px solid #c7d9d7;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--dark);
+    font-size: 13.5px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* STAT CARDS */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background-color: var(--surface);
+    padding: 22px 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-waiting {
+    border-top-color: #d97706;
+}
+
+.stat-progress {
+    border-top-color: #2563eb;
+}
+
+.stat-completed {
+    border-top-color: #16a34a;
+}
+
+.stat-card p {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    color: var(--dark);
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+/* SHARED PANEL CONTAINER */
+
+.panel {
+    background-color: var(--surface);
+    padding: 26px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 28px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.panel-header h2 {
+    font-size: 21px;
+    color: var(--dark);
+    margin-bottom: 4px;
+}
+
+.panel-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* DEPARTMENT QUEUE CARDS */
+
+.department-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.department-card {
+    background-color: var(--bg);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dept-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.dept-card-top h3 {
+    color: var(--dark);
+    font-size: 16px;
+}
+
+.waiting-count-pill {
+    background-color: var(--surface);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* NOW SERVING BANNER INSIDE DEPARTMENT CARD */
+
+.now-serving-box {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.now-serving-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #1d4ed8;
+    margin-bottom: 4px;
+}
+
+.now-serving-patient {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.complete-current-btn {
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    background-color: #16a34a;
+    color: #ffffff;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color var(--transition);
+}
+
+.complete-current-btn:hover {
+    background-color: #15803d;
+}
+
+/* QUEUE LIST */
+
+.patient-queue-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex: 1;
+}
+
+.patient-queue-list li {
+    background-color: var(--surface);
+    padding: 9px 11px;
+    border-radius: 7px;
+    border-left: 3px solid var(--primary);
+    font-size: 13px;
+    color: var(--dark);
+}
+
+.patient-queue-list li.queue-empty {
+    border-left-color: #cbd5e1;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.queue-item-sub {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.call-next-btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* FILTERS & TABLE */
+
+.table-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filters-bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.filter-input {
+    padding: 10px 14px;
+    border: 1px solid #c7d9d7;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+}
+
+.table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 820px;
+}
+
+th,
+td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+th {
+    color: var(--primary);
+    background-color: var(--bg);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover td {
+    background-color: #f9fdfc;
+}
+
+.patient-cell strong {
+    display: block;
+    color: var(--dark);
+}
+
+.patient-cell small {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.row-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 6px 11px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: filter var(--transition);
+}
+
+.action-btn:hover {
+    filter: brightness(0.94);
+}
+
+.call-row-btn {
+    background-color: var(--progress-bg);
+    color: var(--progress-text);
+}
+
+.complete-btn {
+    background-color: var(--completed-bg);
+    color: var(--completed-text);
+}
+
+.cancel-btn {
+    background-color: var(--cancelled-bg);
+    color: var(--cancelled-text);
+}
+
+.archived-label {
+    font-size: 12.5px;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 32px 16px;
+    font-size: 14.5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1024px) {
+    .stats-container,
+    .department-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .dashboard {
+        padding: 24px 16px 48px;
+    }
+
+    .filters-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    .stats-container,
+    .department-grid {
+        grid-template-columns: 1fr;
+    }
+}

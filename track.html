@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Queue | HealthHive</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="track.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="site-header">
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <span class="logo-badge" aria-hidden="true">+</span>
+                HealthHive
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="index.html#departments">Departments</a>
+                <a href="booking.html">Book Appointment</a>
+                <a href="track.html" class="active">Track Queue</a>
+                <a href="login.html" class="nav-cta">Admin Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="track-section">
+        <div class="track-heading">
+            <h1>Track Your Queue</h1>
+            <p>Check live queue position by token number, or look up all your bookings using phone or email.</p>
+        </div>
+
+        <div class="track-card">
+            <!-- Mode Tabs -->
+            <div class="mode-tabs" role="tablist" aria-label="Lookup options">
+                <button
+                    type="button"
+                    id="tabToken"
+                    class="mode-tab active"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="tokenPanel">
+                    Track by Token
+                </button>
+                <button
+                    type="button"
+                    id="tabHistory"
+                    class="mode-tab"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="historyPanel">
+                    My Appointments
+                </button>
+            </div>
+
+            <!-- Panel 1: Token Tracking -->
+            <div id="tokenPanel" role="tabpanel" aria-labelledby="tabToken">
+                <form id="trackForm" class="search-form">
+                    <label for="tokenInput" class="sr-only">Token Number</label>
+                    <input
+                        type="text"
+                        id="tokenInput"
+                        placeholder="Enter token number (e.g. HH001)"
+                        autocomplete="off"
+                        required>
+                    <button type="submit" class="btn btn-primary">Track</button>
+                </form>
+
+                <div id="tokenResult" aria-live="polite"></div>
+            </div>
+
+            <!-- Panel 2: Patient Appointment History Lookup -->
+            <div id="historyPanel" role="tabpanel" aria-labelledby="tabHistory" hidden>
+                <form id="lookupForm" class="search-form">
+                    <label for="contactInput" class="sr-only">Phone Number or Email</label>
+                    <input
+                        type="text"
+                        id="contactInput"
+                        placeholder="Enter 10-digit phone or email address"
+                        autocomplete="off"
+                        required>
+                    <button type="submit" class="btn btn-primary">Find Bookings</button>
+                </form>
+
+                <div id="lookupResult" aria-live="polite"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="copyright" style="margin-top: 0; border-top: none; padding-top: 0;">
+            <p>&copy; 2026 HealthHive. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="store.js"></script>
+    <script src="track.js"></script>
+</body>
+</html>

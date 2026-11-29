@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | HealthHive</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="site-header">
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <span class="logo-badge" aria-hidden="true">+</span>
+                HealthHive
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="index.html#departments">Departments</a>
+                <a href="booking.html" class="active">Book Appointment</a>
+                <a href="track.html">Track Queue</a>
+                <a href="login.html" class="nav-cta">Admin Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="booking-section">
+        <div class="booking-heading">
+            <h1>Book Your Appointment</h1>
+            <p>
+                Fill in your details and choose your department, doctor, and preferred
+                30-minute time slot (up to 4 days in advance, 9:00 AM – 6:00 PM).
+            </p>
+        </div>
+
+        <!-- Digital Token Confirmation Card (shown after successful booking) -->
+        <section id="confirmationCard" class="confirmation-card" hidden aria-live="polite">
+            <div class="confirmation-header">
+                <span class="confirm-check" aria-hidden="true">✓</span>
+                <h2>Appointment Confirmed!</h2>
+                <p>Keep your digital token handy to track your live queue status.</p>
+            </div>
+
+            <div class="token-highlight">
+                <span class="token-label">Your Token Number</span>
+                <div class="token-row">
+                    <strong id="confirmedToken">HH001</strong>
+                    <button type="button" id="copyTokenBtn" class="btn btn-outline btn-sm">
+                        Copy Token
+                    </button>
+                </div>
+            </div>
+
+            <dl class="confirmation-details" id="confirmationDetails"></dl>
+
+            <div class="confirmation-actions">
+                <a id="trackNowLink" href="track.html" class="btn btn-primary">
+                    Track My Queue →
+                </a>
+                <button type="button" id="bookAnotherBtn" class="btn btn-secondary">
+                    Book Another Appointment
+                </button>
+            </div>
+        </section>
+
+        <!-- Appointment Booking Form -->
+        <form class="booking-form" id="appointmentForm" novalidate>
+            <h2>Patient Information</h2>
+
+            <div id="formError" class="form-error" role="alert" hidden></div>
+
+            <div class="form-group">
+                <label for="patientName">Full Name</label>
+                <input
+                    type="text"
+                    id="patientName"
+                    name="patientName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="10-digit mobile number"
+                        pattern="[0-9]{10}"
+                        title="Please enter a valid 10-digit phone number"
+                        maxlength="10"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="department">Select Department</label>
+                    <select id="department" name="department" required>
+                        <option value="">Choose Department</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctor">Select Doctor</label>
+                    <select id="doctor" name="doctor" required disabled>
+                        <option value="">Choose Department First</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date">Appointment Date</label>
+                    <input type="date" id="date" name="date" required>
+                    <span class="field-hint" id="dateHint"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Appointment Time</label>
+                    <select id="time" name="time" required>
+                        <option value="">Select Appointment Time</option>
+                    </select>
+                    <span class="field-hint" id="slotHint">
+                        Max 5 patients per 30-minute slot per department.
+                    </span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary book-btn">
+                Confirm &amp; Generate Token
+            </button>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <div class="copyright" style="margin-top: 0; border-top: none; padding-top: 0;">
+            <p>&copy; 2026 HealthHive. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="store.js"></script>
+    <script src="booking.js"></script>
+</body>
+</html>

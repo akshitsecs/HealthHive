@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthHive | Smart Hospital Queue &amp; Appointment System</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="site-header">
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <span class="logo-badge" aria-hidden="true">+</span>
+                HealthHive
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="index.html" class="active">Home</a>
+                <a href="#departments">Departments</a>
+                <a href="booking.html">Book Appointment</a>
+                <a href="track.html">Track Queue</a>
+                <a href="login.html" class="nav-cta">Admin Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <span class="hero-tag">SMART HOSPITAL QUEUE SYSTEM</span>
+                    <h1>Healthcare, Without the Waiting.</h1>
+                    <p>
+                        Book hospital appointments in seconds, receive your digital
+                        token instantly, and monitor live department queues before
+                        stepping into the clinic.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="booking.html" class="btn btn-primary">Book Appointment</a>
+                        <a href="track.html" class="btn btn-secondary">Track Queue</a>
+                    </div>
+
+                    <div class="hero-highlights">
+                        <div>
+                            <strong>4</strong>
+                            <span>Specialist Departments</span>
+                        </div>
+                        <div>
+                            <strong>9 AM – 6 PM</strong>
+                            <span>30-Min Time Slots</span>
+                        </div>
+                        <div>
+                            <strong>Live</strong>
+                            <span>Digital Queue Tracking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img src="hospital.jpg" alt="Modern hospital reception desk">
+                </div>
+            </div>
+        </section>
+
+        <!-- Departments Section -->
+        <section class="section departments" id="departments">
+            <div class="section-inner">
+                <span class="section-tag">SPECIALTIES</span>
+                <h2>Our Departments</h2>
+                <p class="section-description">
+                    Select a department to view available doctors and book your appointment directly.
+                </p>
+
+                <div class="department-container">
+                    <a href="booking.html?department=Cardiology" class="department-card">
+                        <div class="dept-icon" aria-hidden="true">❤️</div>
+                        <h3>Cardiology</h3>
+                        <p>Heart and cardiovascular diagnostics, consultations, and ongoing care.</p>
+                        <span class="dept-link">Book Cardiology →</span>
+                    </a>
+
+                    <a href="booking.html?department=Neurology" class="department-card">
+                        <div class="dept-icon" aria-hidden="true">🧠</div>
+                        <h3>Neurology</h3>
+                        <p>Brain, spine, and nervous system specialist evaluations and treatment.</p>
+                        <span class="dept-link">Book Neurology →</span>
+                    </a>
+
+                    <a href="booking.html?department=Orthopedics" class="department-card">
+                        <div class="dept-icon" aria-hidden="true">🦴</div>
+                        <h3>Orthopedics</h3>
+                        <p>Bone, joint, sports injury, and musculoskeletal rehabilitation care.</p>
+                        <span class="dept-link">Book Orthopedics →</span>
+                    </a>
+
+                    <a href="booking.html?department=General%20Medicine" class="department-card">
+                        <div class="dept-icon" aria-hidden="true">🩺</div>
+                        <h3>General Medicine</h3>
+                        <p>Primary health consultations, routine checkups, and preventive care.</p>
+                        <span class="dept-link">Book General Medicine →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose HealthHive Section -->
+        <section class="section why-choose">
+            <div class="section-inner">
+                <span class="section-tag">BENEFITS</span>
+                <h2>Why Choose HealthHive?</h2>
+                <p class="section-description">
+                    Designed to make hospital visits calmer, faster, and more transparent for everyone.
+                </p>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>Slot-Controlled Booking</h3>
+                        <p>Each 30-minute window caps bookings at 5 patients per department to prevent overcrowding.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Instant Digital Token</h3>
+                        <p>Receive a unique token immediately after booking—no paperwork or standing in reception lines.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Live Queue Position</h3>
+                        <p>Check your exact place in line and estimated waiting time from anywhere using your token.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="section how-it-works">
+            <div class="section-inner">
+                <span class="section-tag">SIMPLE PROCESS</span>
+                <h2>How It Works</h2>
+                <p class="section-description">
+                    Three easy steps from booking to seeing your doctor.
+                </p>
+
+                <div class="steps">
+                    <div class="step-card">
+                        <span class="step-num">01</span>
+                        <h3>Book Appointment</h3>
+                        <p>Pick your department, preferred doctor, date (up to 4 days ahead), and an open 30-minute slot.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-num">02</span>
+                        <h3>Receive Your Token</h3>
+                        <p>Get your digital HealthHive token instantly along with your complete appointment pass.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-num">03</span>
+                        <h3>Track Your Queue</h3>
+                        <p>Follow live status updates as your department calls patients and arrive right on time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="cta">
+            <div class="section-inner">
+                <h2>Ready to Skip the Long Queues?</h2>
+                <p>
+                    Reserve your slot online today and experience stress-free hospital visits.
+                </p>
+                <a href="booking.html" class="cta-button">Get Started →</a>
+            </div>
+        </section>
+
+        <!-- Track Queue Preview Section -->
+        <section id="track" class="section track-section">
+            <div class="track-content">
+                <div class="track-text">
+                    <span class="section-tag">LIVE QUEUE UPDATES</span>
+                    <h2>Know Your Place in the Queue</h2>
+                    <p>
+                        No more guessing or waiting blindly in crowded hallways.
+                        Enter your appointment token—or look up your phone or email—to
+                        check your live queue position and appointment history.
+                    </p>
+
+                    <a href="track.html" class="btn btn-primary">
+                        Track My Appointment →
+                    </a>
+                </div>
+
+                <div class="track-image-card">
+                    <img src="queue.jpg" alt="Patients seated comfortably in an organized hospital queue">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>HealthHive</h2>
+                <p>
+                    A smart hospital queue and appointment management system built to make
+                    healthcare visits simpler, faster, and more organized.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="#departments">Departments</a>
+                <a href="booking.html">Book Appointment</a>
+                <a href="track.html">Track Queue</a>
+                <a href="login.html">Admin Login</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>
+                    <strong>Phone:</strong>
+                    <a href="tel:+911234567890">+91 12345 67890</a>
+                </p>
+                <p>
+                    <strong>Email:</strong>
+                    <a href="mailto:support@healthhive.edu">support@healthhive.edu</a>
+                </p>
+                <p>
+                    <strong>Hours:</strong> Mon – Sat, 9:00 AM – 6:00 PM
+                </p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 HealthHive. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

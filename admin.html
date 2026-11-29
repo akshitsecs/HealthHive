@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | HealthHive</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Admin Navigation Bar -->
+    <header class="site-header">
+        <div class="navbar">
+            <div class="brand-group">
+                <a href="admin.html" class="logo">
+                    <span class="logo-badge" aria-hidden="true">+</span>
+                    HealthHive
+                </a>
+                <span class="admin-pill">Admin</span>
+            </div>
+
+            <nav class="nav-links" aria-label="Admin navigation">
+                <a href="admin.html" class="active">Dashboard</a>
+                <a href="history.html">History</a>
+                <a href="index.html">Patient Site</a>
+                <button type="button" id="logoutBtn" class="nav-logout">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Dashboard Header -->
+        <div class="dashboard-heading">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Monitor live department queues and manage hospital appointments.</p>
+            </div>
+
+            <div class="heading-actions">
+                <label for="queueDateScope" class="sr-only">Queue date filter</label>
+                <select id="queueDateScope" class="control-select">
+                    <option value="today">Queue: Today</option>
+                    <option value="all">Queue: All Dates</option>
+                </select>
+                <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">
+                    Export CSV
+                </button>
+                <button type="button" id="refreshBtn" class="btn btn-primary btn-sm">
+                    Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <section class="stats-container" aria-label="Appointment statistics">
+            <div class="stat-card stat-total">
+                <p>Total Appointments</p>
+                <h2 id="totalAppointments">0</h2>
+            </div>
+
+            <div class="stat-card stat-waiting">
+                <p>Waiting Patients</p>
+                <h2 id="waitingPatients">0</h2>
+            </div>
+
+            <div class="stat-card stat-progress">
+                <p>In Progress</p>
+                <h2 id="inProgressPatients">0</h2>
+            </div>
+
+            <div class="stat-card stat-completed">
+                <p>Completed</p>
+                <h2 id="completedPatients">0</h2>
+            </div>
+        </section>
+
+        <!-- Department-wise Queue Management -->
+        <section class="panel department-queues">
+            <div class="panel-header">
+                <div>
+                    <h2>Department-wise Queues</h2>
+                    <p id="queueScopeSubtitle">Patients ordered chronologically by appointment date and time.</p>
+                </div>
+            </div>
+
+            <div class="department-grid" id="departmentQueues"></div>
+        </section>
+
+        <!-- Appointment Management Table -->
+        <section class="panel queue-section">
+            <div class="panel-header">
+                <div>
+                    <h2>Appointment Management</h2>
+                    <p id="tableSummary">Showing active appointments.</p>
+                </div>
+
+                <div class="table-header-actions">
+                    <a href="history.html" class="btn btn-secondary btn-sm">
+                        View History →
+                    </a>
+                    <button type="button" id="resetAllBtn" class="btn btn-danger btn-sm">
+                        Reset All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="filters-bar">
+                <label for="searchInput" class="sr-only">Search appointments</label>
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="filter-input"
+                    placeholder="Search by token, patient name, phone, or doctor...">
+
+                <label for="departmentFilter" class="sr-only">Filter by department</label>
+                <select id="departmentFilter" class="control-select">
+                    <option value="all">All Departments</option>
+                </select>
+
+                <label for="statusFilter" class="sr-only">Filter by status</label>
+                <select id="statusFilter" class="control-select">
+                    <option value="active">Active (Waiting &amp; In Progress)</option>
+                    <option value="all">All Statuses</option>
+                    <option value="Waiting">Waiting</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Patient</th>
+                            <th>Department</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentTable"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                No appointments match the selected filters.
+            </p>
+        </section>
+    </main>
+
+    <script src="store.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
