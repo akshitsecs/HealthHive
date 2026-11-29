@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | HealthHive</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-body">
+
+    <main class="login-wrapper">
+        <div class="login-container">
+            <a href="index.html" class="logo login-logo">
+                <span class="logo-badge" aria-hidden="true">+</span>
+                HealthHive
+            </a>
+
+            <h1>Admin Login</h1>
+            <p class="login-subtitle">Sign in to manage hospital queues and appointments.</p>
+
+            <div id="errorMessage" class="login-error" role="alert" hidden></div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter admin username"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            autocomplete="current-password"
+                            required>
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="toggle-pw-btn"
+                            aria-label="Show password">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary login-btn">
+                    Login to Dashboard
+                </button>
+            </form>
+
+            
+
+            <a href="index.html" class="back-link">← Back to Patient Home</a>
+        </div>
+    </main>
+
+    <script src="store.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
